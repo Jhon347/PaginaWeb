@@ -1,0 +1,52 @@
+/* Variables generales: modifica aquí la apariencia del portal. */
+:root {
+    --background: #ffffff;
+    --text: #242424;
+    --muted: #626262;
+    --border: #e8e8e8;
+    --hover: #f5f5f5;
+    --accent: #245a91;
+    --max-width: 760px;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+.container {
+    width: min(calc(100% - 40px), var(--max-width));
+    margin-inline: auto;
+}
+header { padding-block: 56px 28px; border-bottom: 1px solid var(--border); }
+h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); letter-spacing: -.04em; margin: 6px 0; }
+p { margin: 0; color: var(--muted); }
+.eyebrow { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
+.category { margin-block: 32px; }
+h2 { font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 0 0 10px; }
+.resources { list-style: none; padding: 0; margin: 0; }
+.resources li { border-bottom: 1px solid var(--border); }
+.resource {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 10px;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 5px;
+}
+.resource:hover { background: var(--hover); }
+.resource:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.resource:hover h3 { color: var(--accent); }
+h3 { font-size: 1rem; font-weight: 600; margin: 0 0 3px; }
+.resource p { font-size: .875rem; }
+.arrow { color: var(--muted); flex-shrink: 0; }
+footer { border-top: 1px solid var(--border); padding-block: 20px 40px; color: var(--muted); font-size: .8rem; }
+@media (max-width: 480px) {
+    header { padding-top: 32px; }
+    .container { width: calc(100% - 32px); }
+}
